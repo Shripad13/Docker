@@ -792,5 +792,20 @@ services:
       - ./html:/usr/share/nginx/html:ro
   
 >  If asked how you persist MySQL data, explain that you mount a named volume at /var/lib/mysql. This keeps database files outside the container's writable layer, so recreating the container does not normally remove the data.  
->
-> 
+
+Docker completely creates and manages volumes in its own storage area, whereas bind mounts link directly to a specific file or folder path on your host machine's filesystem
+
+> Volume: Managed by Docker.
+> Bind mount: Uses a specific host filesystem path.
+
+# Docker Image Tag
+Example - image:tag (e.g., nginx:1.27 or nginx:latest)
+Mutable. Can be overwritten to point to a completely different image over time.
+Human readability, versioning, and convenience.
+Pulling by tag automatically fetches any newly pushed updates under that name.
+
+# Docker Image Digest
+Example - image@sha256:<hash> (e.g., nginx@sha256:9f2a4c...)  
+Immutable. Permanently tied to one exact set of image bytes.
+Exact reproducibility, security verification, and auditability.
+Pulling by digest always fetches the exact same artifact, ignoring newer pushes.

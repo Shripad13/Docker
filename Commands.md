@@ -60,3 +60,27 @@ To monitor real-time resource usage of all running containers, including CPU, me
  Now monitor the resources of a specific container, such as nginx_container, use the following command:
 
  $ docker stats nginx_container 
+
+ EXPOSE: EXPOSE 8080
+Documents the port that the application listens on inside the container.
+
+ -p: docker run -d -p 8080:8080 myapp
+Publishes a container port to the host.
+
+
+docker network create my-nw
+docker run -d --name serviceA --network my-nw imageA
+docker run -d --name serviceB --network my-nw imageB
+
+docker volume create db-data
+docker run -d --name postgres -v db-data:/var/lib/postgresql/data postgres
+docker run -d --name postgres -v data/db:var/postgressqldata postgres 	
+
+
+docker logs <containerName>
+docker inspect container-name --format='{{.State.ExitCode}}'
+
+docker exec -it containerName sh
+docker inspect containerName --format='{{.HostConfig.RestartPolicy}}'
+
+docker-compose logs
